@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: querymind_db
+    restart: always
+    environment:
+      POSTGRES_USER: querymind
+      POSTGRES_PASSWORD: querymind_pass
+      POSTGRES_DB: chinook
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./chinook.sql:/docker-entrypoint-initdb.d/chinook.sql
+volumes:
+  pgdata:
